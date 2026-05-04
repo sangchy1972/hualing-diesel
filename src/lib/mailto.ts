@@ -1,11 +1,16 @@
-/** Inquiries are opened in the visitor's email client; both addresses receive the message when their client supports multiple To: recipients. */
+/** Guaranteed inbox for web-form inquiries (API sends here first; mailto fallback uses this only for client compatibility). */
+export const PRIMARY_INQUIRY_EMAIL = "sales@hualing-diesel.com" as const;
+
+/** Default extra copy; server also sends to these after the primary send succeeds. */
+export const DEFAULT_ADDITIONAL_INQUIRY_EMAILS = ["1158419288@qq.com"] as const;
+
 export const INQUIRY_EMAIL_RECIPIENTS = [
-  "sales@hualing-diesel.com",
-  "1158419288@qq.com",
+  PRIMARY_INQUIRY_EMAIL,
+  ...DEFAULT_ADDITIONAL_INQUIRY_EMAILS,
 ] as const;
 
 export function inquiryMailtoHref(subject?: string, body?: string): string {
-  const to = INQUIRY_EMAIL_RECIPIENTS.join(",");
+  const to = PRIMARY_INQUIRY_EMAIL;
   if (subject === undefined && body === undefined) {
     return `mailto:${to}`;
   }

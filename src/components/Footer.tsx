@@ -19,7 +19,7 @@ export default function Footer() {
                 alt="Hualing Logo"
                 width={40}
                 height={40}
-                className="h-10 w-auto object-contain brightness-0 invert"
+                className="h-10 w-auto object-contain"
               />
               <div>
                 <div className="font-bold text-lg">HUALING</div>

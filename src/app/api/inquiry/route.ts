@@ -1,20 +1,62 @@
 import { NextResponse } from "next/server";
 import { Resend } from "resend";
-import { INQUIRY_EMAIL_RECIPIENTS } from "@/lib/mailto";
+import {
+  DEFAULT_ADDITIONAL_INQUIRY_EMAILS,
+  PRIMARY_INQUIRY_EMAIL,
+} from "@/lib/mailto";
 
 export const runtime = "nodejs";
 
 const MAX_MESSAGE = 12_000;
 
-function getRecipients(): string[] {
+function getAdditionalRecipients(): string[] {
   const raw = process.env.INQUIRY_TO_EMAILS;
+  const primaryLc = PRIMARY_INQUIRY_EMAIL.toLowerCase();
   if (raw?.trim()) {
-    return raw
+    const parsed = raw
       .split(",")
       .map((s) => s.trim())
-      .filter(Boolean);
+      .filter(Boolean)
+      .filter((e) => e.toLowerCase() !== primaryLc);
+    return [...new Set(parsed)];
   }
-  return [...INQUIRY_EMAIL_RECIPIENTS];
+  return [...DEFAULT_ADDITIONAL_INQUIRY_EMAILS];
+}
+
+async function sendInquiryEmails(
+  resend: Resend,
+  params: {
+    from: string;
+    replyTo?: string;
+    subject: string;
+    text: string;
+  }
+): Promise<void> {
+  const { from, replyTo, subject, text } = params;
+  const primary = await resend.emails.send({
+    from,
+    to: [PRIMARY_INQUIRY_EMAIL],
+    ...(replyTo ? { replyTo } : {}),
+    subject,
+    text,
+  });
+  if (primary.error) {
+    throw new Error(primary.error.message);
+  }
+
+  const additional = getAdditionalRecipients();
+  if (additional.length === 0) return;
+
+  const copy = await resend.emails.send({
+    from,
+    to: additional,
+    ...(replyTo ? { replyTo } : {}),
+    subject,
+    text,
+  });
+  if (copy.error) {
+    console.error("inquiry copy to additional recipients failed", copy.error);
+  }
 }
 
 export async function POST(request: Request) {
@@ -42,7 +84,6 @@ export async function POST(request: Request) {
   const from =
     process.env.RESEND_FROM?.trim() ||
     "Hualing Website <onboarding@resend.dev>";
-  const to = getRecipients();
 
   try {
     if (kind === "quick") {
@@ -52,8 +93,7 @@ export async function POST(request: Request) {
 Please follow up with them if they also used the form, or reach out from this notification.
 
 — hualing-diesel.com`;
-      const { error } = await resend.emails.send({ from, to, subject, text });
-      if (error) throw new Error(error.message);
+      await sendInquiryEmails(resend, { from, subject, text });
       return NextResponse.json({ ok: true });
     }
 
@@ -91,14 +131,12 @@ Message:
 ${message}
 `.trim();
 
-      const { error } = await resend.emails.send({
+      await sendInquiryEmails(resend, {
         from,
-        to,
         replyTo: email,
         subject,
         text,
       });
-      if (error) throw new Error(error.message);
       return NextResponse.json({ ok: true });
     }
 
@@ -149,14 +187,12 @@ ${lines}
 Message: ${message || "—"}
 `.trim();
 
-      const { error } = await resend.emails.send({
+      await sendInquiryEmails(resend, {
         from,
-        to,
         replyTo: email,
         subject,
         text,
       });
-      if (error) throw new Error(error.message);
       return NextResponse.json({ ok: true });
     }
 
