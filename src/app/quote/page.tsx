@@ -4,6 +4,8 @@ import { useState } from "react";
 import Link from "next/link";
 import { useTranslation } from "@/lib/use-translation";
 import { useQuoteStore } from "@/store/quote-store";
+import { inquiryMailtoHref } from "@/lib/mailto";
+import { postInquiry } from "@/lib/submit-inquiry";
 import {
   Trash2,
   Plus,
@@ -18,6 +20,8 @@ export default function QuotePage() {
   const { t } = useTranslation();
   const { items, removeItem, updateQuantity, clearAll } = useQuoteStore();
   const [submitted, setSubmitted] = useState(false);
+  const [sending, setSending] = useState(false);
+  const [sendError, setSendError] = useState<string | null>(null);
   const [formData, setFormData] = useState({
     name: "",
     company: "",
@@ -26,9 +30,9 @@ export default function QuotePage() {
     message: "",
   });
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    // Build email body
+    setSendError(null);
     const subject = `Quote Request from ${formData.company || formData.name}`;
     const body = `
 Name: ${formData.name}
@@ -42,9 +46,34 @@ ${items.map((i) => `- ${i.product.productName} (${i.product.oemNumber}) x${i.qua
 Message: ${formData.message}
     `.trim();
 
-    // Open mailto link
-    window.location.href = `mailto:sales@hualing-diesel.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
-    setSubmitted(true);
+    setSending(true);
+    const result = await postInquiry({
+      kind: "quote",
+      name: formData.name,
+      company: formData.company,
+      email: formData.email,
+      whatsapp: formData.whatsapp,
+      message: formData.message,
+      items: items.map((i) => ({
+        productName: i.product.productName,
+        oemNumber: i.product.oemNumber,
+        quantity: i.quantity,
+      })),
+    });
+    setSending(false);
+
+    if (result.ok) {
+      clearAll();
+      setSubmitted(true);
+      return;
+    }
+    if (result.code === "EMAIL_NOT_CONFIGURED") {
+      window.location.href = inquiryMailtoHref(subject, body);
+      clearAll();
+      setSubmitted(true);
+      return;
+    }
+    setSendError(t("quote.sendFailed"));
   };
 
   if (submitted) {
@@ -196,6 +225,11 @@ Message: ${formData.message}
               <h2 className="text-lg font-semibold text-text mb-4">
                 {t("quote.yourInfo")}
               </h2>
+              {sendError && (
+                <p className="text-sm text-red-600 mb-3" role="alert">
+                  {sendError}
+                </p>
+              )}
               <form onSubmit={handleSubmit} className="flex flex-col gap-4">
                 <div>
                   <label className="block text-sm font-medium text-text mb-1">
@@ -268,10 +302,11 @@ Message: ${formData.message}
                 </div>
                 <button
                   type="submit"
-                  className="w-full flex items-center justify-center gap-2 bg-accent hover:bg-accent-dark text-white py-3 rounded-lg font-medium transition-colors"
+                  disabled={sending}
+                  className="w-full flex items-center justify-center gap-2 bg-accent hover:bg-accent-dark disabled:opacity-60 text-white py-3 rounded-lg font-medium transition-colors"
                 >
                   <Send className="w-4 h-4" />
-                  {t("quote.submit")}
+                  {sending ? t("quote.sending") : t("quote.submit")}
                 </button>
               </form>
             </div>

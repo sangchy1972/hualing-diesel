@@ -94,7 +94,9 @@
     "submit": "发送询盘",
     "submitted": "您的询盘已成功提交！我们将在24小时内与您联系。",
     "backHome": "返回首页",
-    "clearAll": "全部清除"
+    "clearAll": "全部清除",
+    "sending": "发送中…",
+    "sendFailed": "自动发送失败，请稍后重试或直接发邮件联系我们。"
   },
   "about": {
     "title": "关于华铃",
@@ -168,7 +170,9 @@
     "subjectOther": "其他",
     "quickQuoteTitle": "需要快速报价？",
     "quickQuoteDesc": "将您的OEM号发给我们，我们将在24小时内回复有竞争力的报价。",
-    "emailUsNow": "立即发送邮件"
+    "emailUsNow": "立即发送邮件",
+    "sending": "发送中…",
+    "sendFailed": "自动发送失败，请稍后重试或直接发邮件联系我们。"
   },
   "footer": {
     "description": "专业柴油燃油喷射系统制造商，自2020年起服务全球市场。",

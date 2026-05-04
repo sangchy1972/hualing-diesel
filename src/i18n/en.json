@@ -94,7 +94,9 @@
     "submit": "Send Inquiry",
     "submitted": "Your inquiry has been submitted successfully! We will contact you within 24 hours.",
     "backHome": "Back to Home",
-    "clearAll": "Clear All"
+    "clearAll": "Clear All",
+    "sending": "Sending…",
+    "sendFailed": "Could not send automatically. Please try again or email us directly."
   },
   "about": {
     "title": "About Hualing",
@@ -168,7 +170,9 @@
     "subjectOther": "Other",
     "quickQuoteTitle": "Need a Quick Quote?",
     "quickQuoteDesc": "Send us your OEM numbers and we'll respond within 24 hours with a competitive offer.",
-    "emailUsNow": "Email Us Now"
+    "emailUsNow": "Email Us Now",
+    "sending": "Sending…",
+    "sendFailed": "Could not send automatically. Please try again or email us directly."
   },
   "footer": {
     "description": "Professional manufacturer of diesel fuel injection systems, serving global markets since 2020.",
