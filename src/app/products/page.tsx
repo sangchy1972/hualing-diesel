@@ -1,6 +1,7 @@
 "use client";
 
 import { Suspense, useState, useMemo } from "react";
+import Image from "next/image";
 import { useSearchParams } from "next/navigation";
 import { useTranslation } from "@/lib/use-translation";
 import { products, searchProducts, getAllBrands } from "@/data/products";
@@ -59,27 +60,43 @@ function ProductsContent() {
 
   const categories: { id: string; label: string }[] = [
     { id: "", label: t("products.filterAll") },
-    ...Object.entries(CATEGORY_LABELS).map(([id, labels]) => ({
-      id,
-      label: labels.en,
-    })),
+    ...Object.entries(CATEGORY_LABELS)
+      .filter(([id]) => products.some((p) => p.category === id))
+      .map(([id, labels]) => ({
+        id,
+        label: labels.en,
+      })),
   ];
 
   return (
     <div className="min-h-screen bg-bg">
-      {/* Page Header */}
-      <div className="bg-primary text-white py-10">
-        <div className="max-w-7xl mx-auto px-4">
-          <h1 className="text-2xl md:text-3xl font-bold mb-2">
+      {/* Page Header with Industrial Factory Backdrop */}
+      <div className="relative bg-primary-dark text-white py-12 overflow-hidden">
+        <div className="absolute inset-0">
+          <Image
+            src="/images/factory/hero-factory-line.jpg"
+            alt="Diesel fuel injection pump catalog"
+            fill
+            priority
+            sizes="100vw"
+            className="object-cover object-center"
+          />
+          <div className="absolute inset-0 bg-[#050E1A]/84" aria-hidden="true" />
+        </div>
+        <div className="relative max-w-7xl mx-auto px-4 sm:px-6">
+          <div className="text-xs font-bold uppercase tracking-[0.16em] text-amber-400 mb-2">
+            OEM CROSS-REFERENCE CATALOG
+          </div>
+          <h1 className="text-2xl md:text-3xl font-bold tracking-tight mb-2">
             {t("products.title")}
           </h1>
-          <p className="text-blue-200">{t("products.subtitle")}</p>
+          <p className="text-slate-300 text-sm md:text-base">{t("products.subtitle")}</p>
         </div>
       </div>
 
-      <div className="max-w-7xl mx-auto px-4 py-8">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 py-8">
         {/* Search & Filter Bar */}
-        <div className="bg-bg-white rounded-xl border border-border p-4 mb-6">
+        <div className="bg-bg-white rounded-md border border-border p-4 mb-6">
           <div className="flex flex-col md:flex-row gap-4">
             {/* Search */}
             <div className="flex-1 relative">

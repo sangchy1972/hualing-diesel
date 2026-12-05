@@ -5,7 +5,7 @@ import Image from "next/image";
 import { Product } from "@/types/product";
 import { useQuoteStore } from "@/store/quote-store";
 import { useTranslation } from "@/lib/use-translation";
-import { ShoppingCart, Eye } from "lucide-react";
+import { ShoppingCart, ArrowUpRight, Check } from "lucide-react";
 import { useState } from "react";
 
 interface ProductCardProps {
@@ -32,80 +32,72 @@ export default function ProductCard({ product }: ProductCardProps) {
     !imgError;
 
   return (
-    <div className="bg-bg-white rounded-xl border border-border hover:shadow-lg transition-all duration-300 overflow-hidden group">
+    <div className="bg-bg-white rounded-md border border-border hover:border-primary/40 hover:shadow-md transition-all duration-200 overflow-hidden group flex flex-col">
       <Link href={`/products/${product.id}`} className="block">
-        <div className="relative aspect-square bg-gradient-to-br from-gray-100 to-gray-200 overflow-hidden">
+        <div className="relative aspect-[4/3] bg-white border-b border-slate-100 p-4 overflow-hidden flex items-center justify-center">
           {hasValidImage ? (
             <Image
               src={product.images[0]}
               alt={`${product.productName} - ${product.oemNumber}`}
               fill
               sizes="(max-width: 640px) 100vw, (max-width: 768px) 50vw, (max-width: 1024px) 33vw, 25vw"
-              className="object-cover group-hover:scale-105 transition-transform duration-300"
+              className="object-contain p-3 group-hover:scale-[1.04] transition-transform duration-300"
               onError={() => setImgError(true)}
             />
           ) : (
-            <div className="absolute inset-0 flex items-center justify-center">
-              <div className="text-center">
-                <div className="w-16 h-16 mx-auto mb-2 rounded-full bg-primary/10 flex items-center justify-center">
-                  <svg className="w-8 h-8 text-primary" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
-                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.066 2.573c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.573 1.066c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.066-2.573c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z" />
-                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
-                  </svg>
-                </div>
-                <p className="text-xs text-gray-400">{product.pumpModel || product.productName}</p>
+            <div className="text-center px-3">
+              <div className="text-xs font-mono font-semibold text-primary/70 tracking-wide uppercase">
+                OEM {product.oemNumber}
               </div>
+              <p className="text-xs text-slate-400 mt-1">
+                {product.pumpModel || product.productName}
+              </p>
             </div>
           )}
-          <div className="absolute inset-0 bg-primary/80 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-300">
-            <span className="flex items-center gap-2 text-white font-medium text-sm">
-              <Eye className="w-4 h-4" />
-              {t("products.viewDetails")}
-            </span>
-          </div>
         </div>
       </Link>
 
-      <div className="p-4">
-        <div className="flex items-center gap-2 mb-2">
-          <span className="bg-primary/10 text-primary text-xs font-mono font-semibold px-2 py-0.5 rounded">
+      <div className="p-4 flex flex-col flex-1">
+        <div className="flex items-center justify-between gap-2 mb-2">
+          <span className="bg-slate-100 text-primary text-xs font-mono font-semibold px-2 py-0.5 rounded-sm border border-slate-200/80">
             {product.oemNumber}
           </span>
+          {product.pumpModel && (
+            <span className="text-[11px] text-slate-400 font-mono truncate">
+              {product.pumpModel}
+            </span>
+          )}
         </div>
 
-        <h3 className="font-semibold text-text text-sm mb-1 line-clamp-1">
-          {product.productName}
-        </h3>
+        <Link href={`/products/${product.id}`}>
+          <h3 className="font-semibold text-text text-sm mb-1 line-clamp-1 group-hover:text-primary transition-colors">
+            {product.productName}
+          </h3>
+        </Link>
 
-        {product.pumpModel && (
-          <p className="text-xs text-text-light mb-2 font-mono">
-            {product.pumpModel}
-          </p>
-        )}
-
-        <p className="text-xs text-text-light line-clamp-2 mb-3 min-h-[2rem]">
+        <p className="text-xs text-text-light line-clamp-2 mb-4 min-h-[2rem] leading-relaxed">
           {product.application || "\u2014"}
         </p>
 
-        <div className="flex gap-2">
+        <div className="flex gap-2 mt-auto">
           <button
             onClick={handleAddToQuote}
-            className={`flex-1 flex items-center justify-center gap-1.5 py-2 px-3 rounded-lg text-xs font-medium transition-all ${
+            className={`flex-1 flex items-center justify-center gap-1.5 py-2 px-3 rounded-md text-xs font-medium transition-colors cursor-pointer ${
               added
                 ? "bg-success text-white"
-                : "bg-accent hover:bg-accent-dark text-white"
+                : "bg-primary hover:bg-primary-light text-white"
             }`}
             aria-label={added ? "Added to quote" : `Add ${product.productName} to quote`}
           >
-            <ShoppingCart className="w-3.5 h-3.5" />
-            {added ? "Added!" : t("products.addToQuote")}
+            {added ? <Check className="w-3.5 h-3.5" /> : <ShoppingCart className="w-3.5 h-3.5" />}
+            {added ? "Added" : t("products.addToQuote")}
           </button>
           <Link
             href={`/products/${product.id}`}
-            className="flex items-center justify-center py-2 px-3 rounded-lg text-xs font-medium border border-border hover:border-primary hover:text-primary transition-colors"
+            className="flex items-center justify-center py-2 px-2.5 rounded-md text-xs font-medium border border-border text-slate-600 hover:border-primary hover:text-primary transition-colors"
             aria-label={`View ${product.productName} details`}
           >
-            <Eye className="w-3.5 h-3.5" />
+            <ArrowUpRight className="w-3.5 h-3.5" />
           </Link>
         </div>
       </div>

@@ -1,20 +1,20 @@
 @import "tailwindcss";
 
 :root {
-  --color-primary: #0c2d57;
-  --color-primary-light: #1a4a8a;
-  --color-primary-dark: #071d3a;
-  --color-accent: #e8720c;
-  --color-accent-light: #f59e3b;
-  --color-accent-dark: #c25a00;
-  --color-bg: #f8f9fa;
+  --color-primary: #09192d;
+  --color-primary-light: #13345e;
+  --color-primary-dark: #050e1a;
+  --color-accent: #d96b08;
+  --color-accent-light: #f08a24;
+  --color-accent-dark: #b35400;
+  --color-bg: #f5f7fa;
   --color-bg-white: #ffffff;
-  --color-bg-dark: #0a1628;
-  --color-text: #1a1a2e;
-  --color-text-light: #6b7280;
+  --color-bg-dark: #06101e;
+  --color-text: #0f172a;
+  --color-text-light: #526075;
   --color-text-white: #f1f5f9;
-  --color-border: #e2e8f0;
-  --color-success: #10b981;
+  --color-border: #dde3ec;
+  --color-success: #0f9d68;
 }
 
 @theme inline {
@@ -45,7 +45,8 @@ html {
 body {
   background: var(--color-bg);
   color: var(--color-text);
-  font-family: "Inter", system-ui, -apple-system, sans-serif;
+  font-family: var(--font-inter), "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  -webkit-font-smoothing: antialiased;
 }
 
 /* Custom scrollbar */
@@ -58,8 +59,8 @@ body {
 }
 
 ::-webkit-scrollbar-thumb {
-  background: var(--color-primary-light);
-  border-radius: 4px;
+  background: #94a3b8;
+  border-radius: 3px;
 }
 
 ::-webkit-scrollbar-thumb:hover {

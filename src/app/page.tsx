@@ -1,100 +1,83 @@
 "use client";
 
 import Link from "next/link";
+import Image from "next/image";
 import { useState } from "react";
 import { useTranslation } from "@/lib/use-translation";
 import { products, searchProducts } from "@/data/products";
 import ProductCard from "@/components/ProductCard";
-import {
-  Search,
-  Shield,
-  DollarSign,
-  Globe,
-  HeadphonesIcon,
-  ChevronRight,
-  Fuel,
-  Cog,
-  Zap,
-} from "lucide-react";
+import { Search, ArrowRight, FileDown, X } from "lucide-react";
+
+const FLAGSHIP_IDS = ["38", "33", "36", "47", "7", "10", "11", "12"];
+const QUICK_OEM_CHIPS = ["0460 414 114", "0460 416 065", "4JG2", "C240", "1DZ-II", "S6S"];
+const BRAND_QUICK_LINKS = [
+  { label: "Bosch-Type VE", query: "VE" },
+  { label: "Isuzu", query: "Isuzu" },
+  { label: "Toyota Forklift", query: "Toyota" },
+  { label: "Mitsubishi", query: "Mitsubishi" },
+  { label: "Yanmar", query: "4D94" },
+  { label: "IVECO / New Holland", query: "IVECO" },
+  { label: "Volvo Penta", query: "VOLVO" },
+  { label: "Xinchai / Quanchai", query: "Xinchai" },
+];
 
 export default function HomePage() {
   const { t } = useTranslation();
   const [searchQuery, setSearchQuery] = useState("");
-  const [searchResults, setSearchResults] = useState<typeof products | null>(
-    null
-  );
+  const [searchResults, setSearchResults] = useState<typeof products | null>(null);
 
-  const handleSearch = (e: React.FormEvent) => {
-    e.preventDefault();
-    if (searchQuery.trim()) {
-      const results = searchProducts(searchQuery.trim());
-      setSearchResults(results);
+  const runSearch = (query: string) => {
+    setSearchQuery(query);
+    if (query.trim()) {
+      setSearchResults(searchProducts(query.trim()));
     } else {
       setSearchResults(null);
     }
   };
 
-  const featuredProducts = products.slice(0, 8);
+  const handleSearch = (e: React.FormEvent) => {
+    e.preventDefault();
+    runSearch(searchQuery);
+  };
 
-  const categories = [
-    {
-      id: "fuel-pump",
-      name: t("categories.fuel-pump"),
-      icon: Fuel,
-      count: products.filter((p) => p.category === "fuel-pump").length,
-      description: "VE series fuel pumps for various diesel engines",
-    },
-    {
-      id: "fuel-injection-pump",
-      name: t("categories.fuel-injection-pump"),
-      icon: Cog,
-      count: products.filter((p) => p.category === "fuel-injection-pump").length,
-      description: "High-precision fuel injection pump assemblies",
-    },
-    {
-      id: "high-pressure-pump",
-      name: t("categories.high-pressure-pump"),
-      icon: Zap,
-      count: products.filter((p) => p.category === "high-pressure-pump").length,
-      description: "High pressure common rail pump components",
-    },
-    {
-      id: "components",
-      name: t("categories.components"),
-      icon: Cog,
-      count: products.filter((p) => p.category === "components").length,
-      description: "Plungers, nozzles, delivery valves and more",
-    },
-  ];
+  // Curated flagship high-res products (avoids low-res / placeholder images on homepage)
+  const featuredProducts = FLAGSHIP_IDS.map((id) =>
+    products.find((p) => p.id === id)
+  ).filter((p): p is (typeof products)[number] => Boolean(p));
 
   const stats = [
-    { value: "5+", label: t("hero.stats.years") },
-    { value: "47+", label: t("hero.stats.products") },
-    { value: "30+", label: t("hero.stats.countries") },
-    { value: "98%", label: t("hero.stats.satisfaction") },
+    { value: "2020", label: t("hero.stats.years") },
+    { value: `${products.length}+`, label: t("hero.stats.products") },
+    { value: "100%", label: t("hero.stats.countries") },
+    { value: "12 Mo", label: t("hero.stats.satisfaction") },
+  ];
+
+  const facilityCards = [
+    {
+      image: "/images/factory/cnc-manufacturing.jpg",
+      tag: t("home.fac1Tag"),
+      title: t("home.fac1Title"),
+      desc: t("home.fac1Desc"),
+    },
+    {
+      image: "/images/factory/test-bench.jpg",
+      tag: t("home.fac2Tag"),
+      title: t("home.fac2Title"),
+      desc: t("home.fac2Desc"),
+    },
+    {
+      image: "/images/factory/export-warehouse.jpg",
+      tag: t("home.fac3Tag"),
+      title: t("home.fac3Title"),
+      desc: t("home.fac3Desc"),
+    },
   ];
 
   const whyUsItems = [
-    {
-      icon: Shield,
-      title: t("whyUs.quality"),
-      desc: t("whyUs.qualityDesc"),
-    },
-    {
-      icon: DollarSign,
-      title: t("whyUs.price"),
-      desc: t("whyUs.priceDesc"),
-    },
-    {
-      icon: Globe,
-      title: t("whyUs.export"),
-      desc: t("whyUs.exportDesc"),
-    },
-    {
-      icon: HeadphonesIcon,
-      title: t("whyUs.support"),
-      desc: t("whyUs.supportDesc"),
-    },
+    { num: "01", title: t("whyUs.quality"), desc: t("whyUs.qualityDesc") },
+    { num: "02", title: t("whyUs.price"), desc: t("whyUs.priceDesc") },
+    { num: "03", title: t("whyUs.export"), desc: t("whyUs.exportDesc") },
+    { num: "04", title: t("whyUs.support"), desc: t("whyUs.supportDesc") },
   ];
 
   return (
@@ -107,12 +90,13 @@ export default function HomePage() {
             "@type": "Organization",
             name: "Jiujiang Hualing Co., Ltd.",
             description:
-              "Professional manufacturer of diesel fuel pumps, fuel injection pumps, and components.",
+              "Direct manufacturer of VE rotary diesel fuel injection pumps and industrial diesel pump assemblies in Ruichang, Jiujiang, China.",
             url: "https://www.hualing-diesel.com",
             address: {
               "@type": "PostalAddress",
-              addressLocality: "Jiujiang",
+              addressLocality: "Ruichang, Jiujiang",
               addressRegion: "Jiangxi",
+              postalCode: "332200",
               addressCountry: "CN",
             },
             foundingDate: "2020",
@@ -120,223 +104,300 @@ export default function HomePage() {
         }}
       />
 
-      {/* Hero Section */}
-      <section className="relative bg-gradient-to-br from-primary via-primary-light to-primary-dark overflow-hidden" aria-label="Hero">
-        <div className="absolute inset-0 opacity-10" aria-hidden="true">
+      {/* Full-Bleed Industrial Factory Line Hero */}
+      <section
+        className="relative bg-primary-dark overflow-hidden border-b border-white/10"
+        aria-label="Hero"
+      >
+        <div className="absolute inset-0">
+          <Image
+            src="/images/factory/hero-factory-line.jpg"
+            alt="Jiujiang Hualing diesel fuel injection pump assembly production line"
+            fill
+            priority
+            sizes="100vw"
+            className="object-cover object-center lg:object-right"
+          />
           <div
-            className="absolute inset-0"
-            style={{
-              backgroundImage: `url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.4'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E")`,
-            }}
+            className="absolute inset-0 bg-gradient-to-r from-[#050E1A]/95 via-[#09192D]/82 to-[#09192D]/30"
+            aria-hidden="true"
+          />
+          <div
+            className="absolute inset-0 bg-gradient-to-t from-[#050E1A]/90 via-transparent to-[#050E1A]/30"
+            aria-hidden="true"
           />
         </div>
 
-        <div className="relative max-w-7xl mx-auto px-4 py-16 md:py-24 lg:py-32">
-          <div className="max-w-3xl">
-            <h1 className="text-3xl md:text-4xl lg:text-5xl font-bold text-white leading-tight mb-4">
+        <div className="relative max-w-7xl mx-auto px-4 sm:px-6 pt-16 pb-12 md:pt-24 md:pb-16 lg:pt-28 lg:pb-16">
+          <div className="max-w-2xl">
+            <div className="inline-flex items-center gap-2 text-[11px] font-semibold uppercase tracking-[0.18em] text-amber-400 mb-4">
+              <span className="w-6 h-[2px] bg-accent inline-block" aria-hidden="true" />
+              <span>{t("hero.eyebrow")}</span>
+            </div>
+
+            <h1 className="text-3xl sm:text-4xl lg:text-[46px] font-bold text-white leading-[1.12] tracking-tight mb-5">
               {t("hero.title")}
             </h1>
-            <p className="text-lg md:text-xl text-blue-200 mb-8">
+
+            <p className="text-base sm:text-lg text-slate-300 leading-relaxed mb-8 max-w-xl">
               {t("hero.subtitle")}
             </p>
 
-            <form onSubmit={handleSearch} className="mb-8" role="search">
-              <div className="flex max-w-2xl shadow-lg">
+            {/* Precision OEM Search Bar */}
+            <form onSubmit={handleSearch} className="mb-4" role="search">
+              <div className="flex max-w-xl shadow-xl">
                 <input
                   type="text"
                   value={searchQuery}
                   onChange={(e) => setSearchQuery(e.target.value)}
                   placeholder={t("hero.searchPlaceholder")}
-                  className="flex-1 px-5 py-3.5 bg-white rounded-l-xl text-text focus:outline-none focus:ring-2 focus:ring-primary/20 text-base"
+                  className="flex-1 px-4 py-3.5 bg-white rounded-l-md text-text text-sm sm:text-base focus:outline-none placeholder:text-slate-400"
                   aria-label="Search products by OEM number"
                 />
                 <button
                   type="submit"
-                  className="bg-accent hover:bg-accent-dark text-white px-6 py-3.5 rounded-r-xl transition-colors font-medium flex items-center gap-2"
+                  className="bg-accent hover:bg-accent-dark text-white px-6 py-3.5 rounded-r-md transition-colors font-semibold text-sm flex items-center gap-2 cursor-pointer shrink-0"
                 >
-                  <Search className="w-5 h-5" />
-                  <span className="hidden sm:inline">
-                    {t("hero.searchButton")}
-                  </span>
+                  <Search className="w-4 h-4" />
+                  <span>{t("hero.searchButton")}</span>
                 </button>
               </div>
             </form>
 
-            <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
-              {stats.map((stat) => (
-                <div
-                  key={stat.label}
-                  className="text-center bg-white/10 backdrop-blur-sm rounded-lg py-3 px-2"
+            {/* Quick OEM Example Chips */}
+            <div className="flex flex-wrap items-center gap-2 text-xs text-slate-300">
+              <span className="text-slate-400 mr-1">{t("hero.quickSearch")}</span>
+              {QUICK_OEM_CHIPS.map((chip) => (
+                <button
+                  key={chip}
+                  type="button"
+                  onClick={() => runSearch(chip)}
+                  className="font-mono text-[11px] px-2.5 py-1 bg-white/10 hover:bg-white/20 text-slate-100 border border-white/15 rounded-sm transition-colors cursor-pointer"
                 >
-                  <div className="text-2xl md:text-3xl font-bold text-accent-light">
-                    {stat.value}
-                  </div>
-                  <div className="text-xs md:text-sm text-blue-200">
-                    {stat.label}
-                  </div>
-                </div>
+                  {chip}
+                </button>
               ))}
             </div>
+          </div>
+
+          {/* Architectural Bottom Metrics Strip */}
+          <div className="mt-12 lg:mt-16 pt-6 border-t border-white/15 grid grid-cols-2 lg:grid-cols-4 gap-6 lg:gap-8">
+            {stats.map((stat) => (
+              <div key={stat.label} className="border-l-2 border-accent/80 pl-4">
+                <div className="text-2xl md:text-3xl font-bold text-white tracking-tight">
+                  {stat.value}
+                </div>
+                <div className="text-xs text-slate-300 mt-1">{stat.label}</div>
+              </div>
+            ))}
           </div>
         </div>
       </section>
 
-      {/* Search Results Overlay */}
+      {/* Live Inline Search Results */}
       {searchResults !== null && (
-        <section className="bg-bg-white py-8 border-b border-border" aria-label="Search results">
-          <div className="max-w-7xl mx-auto px-4">
-            <div className="flex items-center justify-between mb-4">
-              <h2 className="text-lg font-semibold text-text">
+        <section className="bg-bg-white py-10 border-b border-border" aria-label="Search results">
+          <div className="max-w-7xl mx-auto px-4 sm:px-6">
+            <div className="flex items-center justify-between mb-6">
+              <h2 className="text-lg font-bold text-text">
                 {t("products.searchResults")} ({searchResults.length})
               </h2>
               <button
-                onClick={() => setSearchResults(null)}
-                className="text-sm text-accent hover:underline"
+                onClick={() => {
+                  setSearchResults(null);
+                  setSearchQuery("");
+                }}
+                className="inline-flex items-center gap-1 text-sm text-accent hover:text-accent-dark font-medium cursor-pointer"
               >
-                {t("common.clear") || "Clear"}
+                <X className="w-4 h-4" />
+                {t("common.clear")}
               </button>
             </div>
             {searchResults.length > 0 ? (
-              <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4">
+              <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-5">
                 {searchResults.map((product) => (
                   <ProductCard key={product.id} product={product} />
                 ))}
               </div>
             ) : (
-              <p className="text-text-light">{t("products.noResults")}</p>
+              <p className="text-text-light text-sm">{t("products.noResults")}</p>
             )}
           </div>
         </section>
       )}
 
-      {/* Product Categories */}
-      <section className="py-16 bg-bg-white" aria-label="Product categories">
-        <div className="max-w-7xl mx-auto px-4">
-          <div className="text-center mb-10">
-            <h2 className="text-2xl md:text-3xl font-bold text-text mb-2">
-              {t("categories.title")}
-            </h2>
-            <p className="text-text-light">{t("categories.subtitle")}</p>
-          </div>
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-            {categories.map((cat) => {
-              const Icon = cat.icon;
-              return (
-                <Link
-                  key={cat.id}
-                  href={`/products?category=${cat.id}`}
-                  className="group bg-bg rounded-xl border border-border p-6 hover:shadow-lg hover:border-primary/30 transition-all"
-                >
-                  <div className="w-12 h-12 bg-primary/10 rounded-lg flex items-center justify-center mb-4 group-hover:bg-primary/20 transition-colors">
-                    <Icon className="w-6 h-6 text-primary" aria-hidden="true" />
-                  </div>
-                  <h3 className="font-semibold text-text mb-1">{cat.name}</h3>
-                  <p className="text-sm text-text-light mb-3">
-                    {cat.description}
-                  </p>
-                  <div className="flex items-center justify-between">
-                    <span className="text-xs text-text-light">
-                      {cat.count} {t("home.categoryProducts")}
-                    </span>
-                    <ChevronRight className="w-4 h-4 text-text-light group-hover:text-primary group-hover:translate-x-1 transition-all" aria-hidden="true" />
-                  </div>
-                </Link>
-              );
-            })}
+      {/* Brand & Application Filter Ribbon */}
+      <section className="bg-bg-white border-b border-border py-5" aria-label="Engine applications">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 flex flex-wrap items-center justify-between gap-3">
+          <span className="text-[11px] font-bold uppercase tracking-[0.14em] text-slate-500">
+            OEM COMPATIBILITY
+          </span>
+          <div className="flex flex-wrap gap-2">
+            {BRAND_QUICK_LINKS.map((item) => (
+              <Link
+                key={item.label}
+                href={`/products?search=${encodeURIComponent(item.query)}`}
+                className="text-xs font-medium text-slate-700 bg-bg hover:bg-primary hover:text-white border border-border hover:border-primary px-3 py-1.5 rounded-sm transition-colors"
+              >
+                {item.label}
+              </Link>
+            ))}
           </div>
         </div>
       </section>
 
-      {/* Featured Products */}
-      <section className="py-16 bg-bg" aria-label="Featured products">
-        <div className="max-w-7xl mx-auto px-4">
-          <div className="flex items-center justify-between mb-10">
+      {/* Real Industrial Facility Showcase (Assembly, Calibration Lab, Export Dispatch) */}
+      <section className="py-16 lg:py-20 bg-bg-white" aria-label="Manufacturing capabilities">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6">
+          <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10">
             <div>
-              <h2 className="text-2xl md:text-3xl font-bold text-text">
-                {t("home.featuredProducts") || "Featured Products"}
+              <div className="text-xs font-bold uppercase tracking-[0.16em] text-accent mb-2">
+                {t("home.facilityKicker")}
+              </div>
+              <h2 className="text-2xl md:text-3xl font-bold text-text tracking-tight">
+                {t("home.facilityTitle")}
               </h2>
-              <p className="text-text-light mt-1">
-                {t("home.featuredProductsDesc") || "Browse our most popular diesel fuel system components"}
+            </div>
+            <p className="text-sm text-text-light max-w-md leading-relaxed">
+              {t("home.facilitySubtitle")}
+            </p>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+            {facilityCards.map((card) => (
+              <div
+                key={card.title}
+                className="group bg-bg-white border border-border rounded-md overflow-hidden hover:border-primary/35 hover:shadow-md transition-all"
+              >
+                <div className="relative aspect-[4/3] overflow-hidden bg-slate-900">
+                  <Image
+                    src={card.image}
+                    alt={card.title}
+                    fill
+                    loading="eager"
+                    sizes="(max-width: 768px) 100vw, 33vw"
+                    className="object-cover group-hover:scale-[1.03] transition-transform duration-500"
+                  />
+                </div>
+                <div className="p-5">
+                  <div className="text-[11px] font-bold uppercase tracking-[0.12em] text-accent mb-1.5">
+                    {card.tag}
+                  </div>
+                  <h3 className="text-base font-bold text-text mb-2">{card.title}</h3>
+                  <p className="text-sm text-text-light leading-relaxed">{card.desc}</p>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Curated Flagship Products */}
+      <section className="py-16 lg:py-20 bg-bg border-y border-border" aria-label="Featured products">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6">
+          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10">
+            <div>
+              <div className="text-xs font-bold uppercase tracking-[0.16em] text-accent mb-2">
+                {t("home.featuredKicker")}
+              </div>
+              <h2 className="text-2xl md:text-3xl font-bold text-text tracking-tight">
+                {t("home.featuredProducts")}
+              </h2>
+              <p className="text-sm text-text-light mt-1.5">
+                {t("home.featuredProductsDesc")}
               </p>
             </div>
             <Link
               href="/products"
-              className="hidden sm:flex items-center gap-1 text-accent hover:text-accent-dark font-medium text-sm transition-colors"
+              className="inline-flex items-center gap-1.5 text-sm font-semibold text-primary hover:text-accent transition-colors shrink-0"
             >
-              {t("common.viewAll")}
-              <ChevronRight className="w-4 h-4" aria-hidden="true" />
+              <span>
+                {t("common.viewAll")} ({products.length}+)
+              </span>
+              <ArrowRight className="w-4 h-4" />
             </Link>
           </div>
-          <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-5">
+
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
             {featuredProducts.map((product) => (
               <ProductCard key={product.id} product={product} />
             ))}
           </div>
-          <div className="sm:hidden text-center mt-8">
-            <Link
-              href="/products"
-              className="inline-flex items-center gap-1 text-accent hover:text-accent-dark font-medium text-sm"
-            >
-              {t("common.viewAll")}
-              <ChevronRight className="w-4 h-4" aria-hidden="true" />
-            </Link>
-          </div>
         </div>
       </section>
 
-      {/* Why Choose Us */}
-      <section className="py-16 bg-bg-white" aria-label="Why choose us">
-        <div className="max-w-7xl mx-auto px-4">
-          <div className="text-center mb-10">
-            <h2 className="text-2xl md:text-3xl font-bold text-text mb-2">
+      {/* Architectural Numbered Standards Grid (No generic icon circles) */}
+      <section className="py-16 lg:py-20 bg-bg-white" aria-label="Manufacturing standards">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6">
+          <div className="max-w-2xl mb-12">
+            <div className="text-xs font-bold uppercase tracking-[0.16em] text-accent mb-2">
+              {t("whyUs.kicker")}
+            </div>
+            <h2 className="text-2xl md:text-3xl font-bold text-text tracking-tight mb-2">
               {t("whyUs.title")}
             </h2>
-            <p className="text-text-light">{t("whyUs.subtitle")}</p>
+            <p className="text-sm text-text-light leading-relaxed">{t("whyUs.subtitle")}</p>
           </div>
+
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-            {whyUsItems.map((item) => {
-              const Icon = item.icon;
-              return (
-                <div
-                  key={item.title}
-                  className="text-center p-6 rounded-xl hover:shadow-md transition-shadow"
-                >
-                  <div className="w-14 h-14 bg-primary/10 rounded-full flex items-center justify-center mx-auto mb-4">
-                    <Icon className="w-7 h-7 text-primary" aria-hidden="true" />
-                  </div>
-                  <h3 className="font-semibold text-text mb-2">{item.title}</h3>
-                  <p className="text-sm text-text-light leading-relaxed">
-                    {item.desc}
-                  </p>
+            {whyUsItems.map((item) => (
+              <div
+                key={item.num}
+                className="border-t-2 border-primary pt-5 pr-2"
+              >
+                <div className="font-mono text-xs font-bold text-accent tracking-wider mb-3">
+                  {item.num}
                 </div>
-              );
-            })}
+                <h3 className="font-bold text-text text-base mb-2">{item.title}</h3>
+                <p className="text-sm text-text-light leading-relaxed">{item.desc}</p>
+              </div>
+            ))}
           </div>
         </div>
       </section>
 
-      {/* CTA Section */}
-      <section className="py-16 bg-gradient-to-r from-primary to-primary-light" aria-label="Call to action">
-        <div className="max-w-7xl mx-auto px-4 text-center">
-          <h2 className="text-2xl md:text-3xl font-bold text-white mb-4">
-            {t("home.ctaTitle") || "Ready to Source Diesel Fuel System Components?"}
-          </h2>
-          <p className="text-blue-200 mb-8 max-w-2xl mx-auto">
-            {t("home.ctaDesc") || "Send us your OEM numbers and get a competitive quote within 24 hours. Our engineering team is ready to help you find the right parts."}
-          </p>
-          <div className="flex flex-col sm:flex-row gap-4 justify-center">
-            <Link
-              href="/products"
-              className="bg-accent hover:bg-accent-dark text-white px-8 py-3 rounded-lg font-medium transition-colors"
-            >
-              {t("home.ctaBrowse") || "Browse Products"}
-            </Link>
-            <Link
-              href="/contact"
-              className="bg-white/10 hover:bg-white/20 text-white border border-white/30 px-8 py-3 rounded-lg font-medium transition-colors"
-            >
-              {t("home.ctaContact") || "Contact Sales Team"}
-            </Link>
+      {/* Full-Bleed Export Warehouse CTA Banner */}
+      <section className="relative bg-primary-dark overflow-hidden" aria-label="Call to action">
+        <div className="absolute inset-0">
+          <Image
+            src="/images/factory/export-warehouse.jpg"
+            alt="Export packaging and global shipping warehouse"
+            fill
+            sizes="100vw"
+            className="object-cover object-center"
+          />
+          <div
+            className="absolute inset-0 bg-[#061224]/82"
+            aria-hidden="true"
+          />
+        </div>
+
+        <div className="relative max-w-7xl mx-auto px-4 sm:px-6 py-16 lg:py-20">
+          <div className="max-w-2xl">
+            <h2 className="text-2xl sm:text-3xl font-bold text-white tracking-tight mb-4">
+              {t("home.ctaTitle")}
+            </h2>
+            <p className="text-slate-300 text-sm sm:text-base leading-relaxed mb-8">
+              {t("home.ctaDesc")}
+            </p>
+            <div className="flex flex-wrap gap-3">
+              <Link
+                href="/contact"
+                className="inline-flex items-center gap-2 bg-accent hover:bg-accent-dark text-white px-6 py-3 rounded-md text-sm font-semibold transition-colors"
+              >
+                <span>{t("home.ctaBrowse")}</span>
+                <ArrowRight className="w-4 h-4" />
+              </Link>
+              <a
+                href="/Jiujiang_Hualing_Official_Company_Profile_2026.pdf"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-2 bg-white/10 hover:bg-white/20 text-white border border-white/25 px-6 py-3 rounded-md text-sm font-semibold transition-colors"
+              >
+                <FileDown className="w-4 h-4" />
+                <span>{t("home.ctaContact")}</span>
+              </a>
+            </div>
           </div>
         </div>
       </section>

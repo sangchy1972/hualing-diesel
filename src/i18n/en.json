@@ -7,15 +7,17 @@
     "quote": "Quote List"
   },
   "hero": {
-    "title": "Professional Diesel Fuel Injection Systems Manufacturer",
-    "subtitle": "Since 2020 — Trusted by distributors in 30+ countries",
-    "searchPlaceholder": "Search by OEM Number, Product Name, or Engine Model...",
+    "eyebrow": "FACTORY DIRECT · RUICHANG, JIUJIANG, CHINA",
+    "title": "VE Rotary & Diesel Fuel Injection Pump Assemblies",
+    "subtitle": "Precision-assembled Bosch-, Zexel-, and Denso-type mechanical injection pumps — 100% bench-calibrated to OEM factory test data.",
+    "searchPlaceholder": "Search by OEM Number (e.g. 0460 414 114, 4JG2, C240, 1DZ-II)...",
     "searchButton": "Search",
+    "quickSearch": "Popular OEM / Engine:",
     "stats": {
-      "years": "Years Experience",
-      "products": "Product SKUs",
-      "countries": "Countries Served",
-      "satisfaction": "Customer Satisfaction"
+      "years": "Founded · Jiujiang, China",
+      "products": "Ready-to-Ship Pump SKUs",
+      "countries": "OEM-Spec Bench Tested",
+      "satisfaction": "Warranty · 1-Pc Sample MOQ"
     }
   },
   "categories": {
@@ -27,16 +29,17 @@
     "subtitle": "Browse our comprehensive range of diesel fuel system components"
   },
   "whyUs": {
-    "title": "Why Choose Hualing?",
-    "subtitle": "Your trusted partner for diesel fuel injection systems",
-    "quality": "Strict Quality Control",
-    "qualityDesc": "Every product undergoes rigorous testing before shipment to ensure OEM-grade performance and reliability.",
-    "price": "Competitive Pricing",
-    "priceDesc": "Direct factory pricing with no middleman. We offer the best value for quality diesel fuel system components.",
-    "export": "Professional Export Team",
-    "exportDesc": "Dedicated international sales team with expertise in global logistics, documentation, and compliance.",
-    "support": "Technical Support",
-    "supportDesc": "Our engineering team provides cross-reference assistance and application guidance for your specific needs."
+    "kicker": "MANUFACTURING STANDARDS",
+    "title": "Factory-Direct Discipline, Zero Intermediaries",
+    "subtitle": "Built for international diesel injection distributors, calibration workshops, and commercial parts wholesalers.",
+    "quality": "100% Calibrated to OEM Data",
+    "qualityDesc": "Every single pump assembly is mounted and calibrated on our test benches strictly to original OEM flow, timing, and governor specifications.",
+    "price": "1-Unit Sample · 2-Day Dispatch",
+    "priceDesc": "Single-unit trial orders accepted for your own bench verification. In-stock models dispatch within 2 working days.",
+    "export": "Neutral & Authorized OEM Box",
+    "exportDesc": "Standard unbranded neutral export packaging for global wholesale; custom private-label branding supported with written authorization.",
+    "support": "12-Month Warranty & Flexible Freight",
+    "supportDesc": "Backed by a 12-month warranty with Sea Freight (LCL/FCL), Air Freight, Express Courier, or Deppon delivery to your China forwarder."
   },
   "products": {
     "title": "Product Catalog",
@@ -101,7 +104,7 @@
   "about": {
     "title": "About Hualing",
     "subtitle": "Jiujiang Hualing — Your trusted diesel fuel system partner since 2020",
-    "companyIntro": "Jiujiang Hualing Co., Ltd. is a professional manufacturer specializing in diesel fuel injection pumps, fuel pumps, and related components. Located in Jiujiang City, Jiangxi Province, China, we have been serving global markets since our establishment in 2020.",
+    "companyIntro": "Jiujiang Hualing Co., Ltd. is a dedicated manufacturer of diesel fuel injection pump assemblies located in Ruichang, Jiujiang City, Jiangxi Province, China (332200). Since 2020, we have supplied Bosch-, Zexel-, and Denso-type rotary VE and industrial diesel injection pumps to aftermarket distributors and service workshops across 30+ countries.",
     "mission": "Our Mission",
     "missionText": "To provide high-quality, cost-effective diesel fuel system components to distributors and repair facilities worldwide, helping our customers maintain and repair diesel engines with confidence.",
     "vision": "Our Vision",
@@ -155,7 +158,7 @@
     "submitted": "Your message has been sent successfully! We will reply within 24 hours.",
     "sendAnother": "Send another message",
     "officeTitle": "Our Office",
-    "address": "Jiujiang City, Jiangxi Province, China",
+    "address": "Ruichang, Jiujiang City, Jiangxi Province, 332200, China",
     "addressLabel": "Address",
     "emailLabel": "Email",
     "phoneLabel": "Phone",
@@ -178,7 +181,7 @@
     "description": "Professional manufacturer of diesel fuel injection systems, serving global markets since 2020.",
     "quickLinks": "Quick Links",
     "contactInfo": "Contact Info",
-    "address": "Jiujiang City, Jiangxi Province, China",
+    "address": "Ruichang, Jiujiang City, Jiangxi Province, 332200, China",
     "rights": "All rights reserved.",
     "privacy": "Privacy Policy",
     "terms": "Terms of Service",
@@ -186,13 +189,26 @@
     "getQuoteDesc": "Looking for diesel fuel system components? Send us your OEM numbers and get a competitive quote within 24 hours."
   },
   "home": {
-    "featuredProducts": "Featured Products",
-    "featuredProductsDesc": "Browse our most popular diesel fuel system components",
-    "ctaTitle": "Ready to Source Diesel Fuel System Components?",
-    "ctaDesc": "Send us your OEM numbers and get a competitive quote within 24 hours. Our engineering team is ready to help you find the right parts.",
-    "ctaBrowse": "Browse Products",
-    "ctaContact": "Contact Sales Team",
-    "categoryProducts": "products"
+    "facilityKicker": "INSIDE OUR WORKSHOP",
+    "facilityTitle": "Precision Assembly, Calibration & Export Fulfillment",
+    "facilitySubtitle": "From precision-checked VE rotor heads and housings to 100% bench calibration and export-grade neutral crating.",
+    "fac1Tag": "PRECISION MACHINING & QC",
+    "fac1Title": "Component Inspection & Clean Assembly",
+    "fac1Desc": "Tight tolerance verification on rotor heads, plungers, cam plates, valves, and aluminum housings before clean assembly.",
+    "fac2Tag": "100% OEM TEST BENCH",
+    "fac2Title": "Individual Bench Calibration",
+    "fac2Desc": "Every injection pump is individually calibrated against original OEM factory data for delivery curve, pressure, and timing.",
+    "fac3Tag": "EXPORT PACKAGING & LOGISTICS",
+    "fac3Title": "2-Day Stock Dispatch & Global Freight",
+    "fac3Desc": "Protected with anti-rust oil, port caps, and neutral export cartons — ready for sea freight, air cargo, or China forwarder delivery.",
+    "featuredKicker": "PRODUCT CATALOG",
+    "featuredProducts": "Flagship Diesel Injection Pump Assemblies",
+    "featuredProductsDesc": "High-demand VE3/VE4/VE6, Isuzu 4JG2/C240, Toyota Forklift, Mitsubishi S6S & Yanmar pumps in stock",
+    "ctaTitle": "Need Stock Check or Wholesale Factory Pricing?",
+    "ctaDesc": "Email your OEM part numbers to sales@hualing-diesel.com — our technical team replies with availability and direct factory quotation within 24 hours.",
+    "ctaBrowse": "Request 24h Quotation",
+    "ctaContact": "Download Company Profile (PDF)",
+    "categoryProducts": "models"
   },
   "common": {
     "learnMore": "Learn More",

@@ -1,18 +1,9 @@
 "use client";
 
 import Image from "next/image";
+import Link from "next/link";
 import { useTranslation } from "@/lib/use-translation";
-import {
-  Shield,
-  Eye,
-  Cog,
-  Target,
-  Users,
-  Award,
-  Factory,
-  Microscope,
-  Warehouse,
-} from "lucide-react";
+import { FileDown, ArrowRight } from "lucide-react";
 
 export default function AboutPage() {
   const { t } = useTranslation();
@@ -26,9 +17,21 @@ export default function AboutPage() {
   ];
 
   const facilities = [
-    { icon: Factory, title: t("about.factory"), desc: t("about.factoryDesc") },
-    { icon: Microscope, title: t("about.testing"), desc: t("about.testingDesc") },
-    { icon: Warehouse, title: t("about.warehouse"), desc: t("about.warehouseDesc") },
+    {
+      image: "/images/factory/cnc-manufacturing.jpg",
+      title: t("about.factory"),
+      desc: t("about.factoryDesc"),
+    },
+    {
+      image: "/images/factory/test-bench.jpg",
+      title: t("about.testing"),
+      desc: t("about.testingDesc"),
+    },
+    {
+      image: "/images/factory/export-warehouse.jpg",
+      title: t("about.warehouse"),
+      desc: t("about.warehouseDesc"),
+    },
   ];
 
   const equipmentList = [
@@ -40,181 +43,136 @@ export default function AboutPage() {
   ];
 
   const stats = [
-    { value: "5+", label: t("about.statYears") },
-    { value: "47+", label: t("about.statProducts") },
-    { value: "30+", label: t("about.statCountries") },
-    { value: "50+", label: t("about.statClients") },
+    { value: "2020", label: t("hero.stats.years") },
+    { value: "47+", label: t("hero.stats.products") },
+    { value: "100%", label: t("hero.stats.countries") },
+    { value: "12 Mo", label: t("hero.stats.satisfaction") },
   ];
 
   const teams = [
-    {
-      icon: Cog,
-      title: t("about.engineeringTeam"),
-      desc: t("about.engineeringTeamDesc"),
-    },
-    {
-      icon: Shield,
-      title: t("about.qualityTeam"),
-      desc: t("about.qualityTeamDesc"),
-    },
-    {
-      icon: Users,
-      title: t("about.exportTeam"),
-      desc: t("about.exportTeamDesc"),
-    },
+    { num: "01", title: t("about.engineeringTeam"), desc: t("about.engineeringTeamDesc") },
+    { num: "02", title: t("about.qualityTeam"), desc: t("about.qualityTeamDesc") },
+    { num: "03", title: t("about.exportTeam"), desc: t("about.exportTeamDesc") },
   ];
 
   return (
     <div className="min-h-screen bg-bg">
-      {/* Hero */}
-      <section className="bg-primary text-white py-16">
-        <div className="max-w-7xl mx-auto px-4">
+      {/* Industrial Photo Hero */}
+      <section className="relative bg-primary-dark text-white overflow-hidden">
+        <div className="absolute inset-0">
+          <Image
+            src="/images/factory/cnc-manufacturing.jpg"
+            alt="Precision diesel fuel injection manufacturing"
+            fill
+            priority
+            sizes="100vw"
+            className="object-cover object-center"
+          />
+          <div className="absolute inset-0 bg-[#050E1A]/82" aria-hidden="true" />
+        </div>
+        <div className="relative max-w-7xl mx-auto px-4 sm:px-6 py-16 md:py-20">
           <div className="max-w-3xl">
-            <h1 className="text-3xl md:text-4xl font-bold mb-4">
+            <div className="text-xs font-bold uppercase tracking-[0.16em] text-amber-400 mb-3">
+              JIUJIANG HUALING CO., LTD.
+            </div>
+            <h1 className="text-3xl md:text-4xl font-bold tracking-tight mb-4">
               {t("about.title")}
             </h1>
-            <p className="text-lg text-blue-200">{t("about.subtitle")}</p>
+            <p className="text-base md:text-lg text-slate-300 leading-relaxed">
+              {t("about.subtitle")}
+            </p>
           </div>
         </div>
       </section>
 
-      {/* Company Introduction */}
-      <section className="py-16 bg-bg-white">
-        <div className="max-w-7xl mx-auto px-4">
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-12">
+      {/* Company Overview + Real Calibration Lab Photo */}
+      <section className="py-16 bg-bg-white border-b border-border">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6">
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
             <div>
-              <p className="text-text-light leading-relaxed text-base mb-8">
+              <p className="text-slate-700 leading-relaxed text-base mb-8">
                 {t("about.companyIntro")}
               </p>
-              <div className="space-y-6">
+              <div className="space-y-6 border-t border-border pt-6">
                 <div>
-                  <div className="flex items-center gap-2 mb-2">
-                    <Target className="w-5 h-5 text-accent" />
-                    <h3 className="text-lg font-semibold text-text">
-                      {t("about.mission")}
-                    </h3>
-                  </div>
+                  <h3 className="text-sm font-bold uppercase tracking-wider text-primary mb-1.5">
+                    {t("about.mission")}
+                  </h3>
                   <p className="text-text-light text-sm leading-relaxed">
                     {t("about.missionText")}
                   </p>
                 </div>
                 <div>
-                  <div className="flex items-center gap-2 mb-2">
-                    <Eye className="w-5 h-5 text-accent" />
-                    <h3 className="text-lg font-semibold text-text">
-                      {t("about.vision")}
-                    </h3>
-                  </div>
+                  <h3 className="text-sm font-bold uppercase tracking-wider text-primary mb-1.5">
+                    {t("about.vision")}
+                  </h3>
                   <p className="text-text-light text-sm leading-relaxed">
                     {t("about.visionText")}
                   </p>
                 </div>
               </div>
+              <div className="mt-8 flex flex-wrap gap-3">
+                <a
+                  href="/Jiujiang_Hualing_Official_Company_Profile_2026.pdf"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-2 bg-primary hover:bg-primary-light text-white px-5 py-2.5 rounded-md text-sm font-medium transition-colors"
+                >
+                  <FileDown className="w-4 h-4" />
+                  <span>Company Profile (PDF)</span>
+                </a>
+                <Link
+                  href="/contact"
+                  className="inline-flex items-center gap-2 border border-border hover:border-primary text-text px-5 py-2.5 rounded-md text-sm font-medium transition-colors"
+                >
+                  <span>{t("nav.contact")}</span>
+                  <ArrowRight className="w-4 h-4" />
+                </Link>
+              </div>
             </div>
-            <div className="bg-gradient-to-br from-primary/5 to-primary/10 rounded-2xl flex items-center justify-center min-h-[400px] p-8">
+
+            <div className="relative aspect-[4/3] rounded-md overflow-hidden border border-border shadow-sm">
               <Image
-                src="/logo.png"
-                alt="Jiujiang Hualing Company Logo"
-                width={400}
-                height={200}
-                className="max-w-full h-auto object-contain"
-                priority
+                src="/images/factory/test-bench.jpg"
+                alt="100% OEM-spec diesel injection pump test bench calibration"
+                fill
+                sizes="(max-width: 1024px) 100vw, 50vw"
+                className="object-cover"
               />
             </div>
           </div>
         </div>
       </section>
 
-      {/* Quality & Facilities */}
-      <section className="py-16 bg-bg">
-        <div className="max-w-7xl mx-auto px-4">
-          <div className="text-center mb-10">
-            <h2 className="text-2xl md:text-3xl font-bold text-text mb-2">
+      {/* Quality & Facilities (Real Photography) */}
+      <section className="py-16 bg-bg border-b border-border">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6">
+          <div className="max-w-2xl mb-10">
+            <h2 className="text-2xl md:text-3xl font-bold text-text tracking-tight mb-2">
               {t("about.quality")}
             </h2>
-            <p className="text-text-light max-w-2xl mx-auto">
+            <p className="text-sm text-text-light leading-relaxed">
               {t("about.qualityText")}
             </p>
           </div>
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-            {facilities.map((f) => {
-              const Icon = f.icon;
-              return (
-                <div
-                  key={f.title}
-                  className="bg-bg-white rounded-xl border border-border p-6 text-center hover:shadow-md transition-shadow"
-                >
-                  <div className="w-16 h-16 bg-primary/10 rounded-full flex items-center justify-center mx-auto mb-4">
-                    <Icon className="w-8 h-8 text-primary" />
-                  </div>
-                  <h3 className="font-semibold text-text mb-2">{f.title}</h3>
-                  <p className="text-sm text-text-light">{f.desc}</p>
+            {facilities.map((f) => (
+              <div
+                key={f.title}
+                className="bg-bg-white rounded-md border border-border overflow-hidden"
+              >
+                <div className="relative aspect-[4/3]">
+                  <Image
+                    src={f.image}
+                    alt={f.title}
+                    fill
+                    sizes="(max-width: 768px) 100vw, 33vw"
+                    className="object-cover"
+                  />
                 </div>
-              );
-            })}
-          </div>
-        </div>
-      </section>
-
-      {/* Manufacturing Equipment */}
-      <section className="py-16 bg-bg-white">
-        <div className="max-w-7xl mx-auto px-4">
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
-            <div>
-              <h2 className="text-2xl md:text-3xl font-bold text-text mb-4">
-                {t("about.equipment")}
-              </h2>
-              <p className="text-text-light leading-relaxed mb-6">
-                {t("about.equipmentText")}
-              </p>
-              <div className="space-y-3">
-                {equipmentList.map((item) => (
-                  <div key={item} className="flex items-center gap-3">
-                    <div className="w-2 h-2 bg-accent rounded-full shrink-0" />
-                    <span className="text-sm text-text">{item}</span>
-                  </div>
-                ))}
-              </div>
-            </div>
-            <div className="bg-gradient-to-br from-primary/5 to-accent/5 rounded-2xl p-8">
-              <div className="grid grid-cols-2 gap-4">
-                {stats.map((stat) => (
-                  <div
-                    key={stat.label}
-                    className="bg-bg-white rounded-xl p-4 text-center"
-                  >
-                    <div className="text-2xl font-bold text-primary">
-                      {stat.value}
-                    </div>
-                    <div className="text-xs text-text-light">{stat.label}</div>
-                  </div>
-                ))}
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* Timeline */}
-      <section className="py-16 bg-bg">
-        <div className="max-w-7xl mx-auto px-4">
-          <h2 className="text-2xl md:text-3xl font-bold text-text mb-10 text-center">
-            {t("about.journey")}
-          </h2>
-          <div className="max-w-2xl mx-auto">
-            {timeline.map((item, index) => (
-              <div key={item.year} className="flex gap-4 mb-8 last:mb-0">
-                <div className="flex flex-col items-center">
-                  <div className="w-10 h-10 bg-primary rounded-full flex items-center justify-center text-white text-xs font-bold">
-                    {item.year.slice(2)}
-                  </div>
-                  {index < timeline.length - 1 && (
-                    <div className="w-0.5 flex-1 bg-border mt-2" />
-                  )}
-                </div>
-                <div className="pb-8">
-                  <div className="font-semibold text-text">{item.year}</div>
-                  <div className="text-sm text-text-light">{item.event}</div>
+                <div className="p-5">
+                  <h3 className="font-bold text-text mb-1.5">{f.title}</h3>
+                  <p className="text-sm text-text-light leading-relaxed">{f.desc}</p>
                 </div>
               </div>
             ))}
@@ -222,30 +180,88 @@ export default function AboutPage() {
         </div>
       </section>
 
-      {/* Team */}
-      <section className="py-16 bg-bg-white">
-        <div className="max-w-7xl mx-auto px-4 text-center">
-          <h2 className="text-2xl md:text-3xl font-bold text-text mb-4">
-            {t("about.team")}
-          </h2>
-          <p className="text-text-light max-w-xl mx-auto mb-8">
-            {t("about.teamDesc")}
-          </p>
-          <div className="grid grid-cols-1 sm:grid-cols-3 gap-6 max-w-3xl mx-auto">
-            {teams.map((team) => {
-              const Icon = team.icon;
-              return (
-                <div key={team.title} className="p-6">
-                  <div className="w-14 h-14 bg-primary/10 rounded-full flex items-center justify-center mx-auto mb-3">
-                    <Icon className="w-7 h-7 text-primary" />
+      {/* Manufacturing Equipment & Key Facts */}
+      <section className="py-16 bg-bg-white border-b border-border">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6">
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+            <div>
+              <h2 className="text-2xl md:text-3xl font-bold text-text tracking-tight mb-4">
+                {t("about.equipment")}
+              </h2>
+              <p className="text-sm text-text-light leading-relaxed mb-6">
+                {t("about.equipmentText")}
+              </p>
+              <div className="space-y-3">
+                {equipmentList.map((item) => (
+                  <div key={item} className="flex items-center gap-3">
+                    <div className="w-1.5 h-1.5 bg-accent shrink-0" />
+                    <span className="text-sm text-text font-medium">{item}</span>
                   </div>
-                  <h3 className="font-semibold text-text mb-1">
-                    {team.title}
-                  </h3>
-                  <p className="text-sm text-text-light">{team.desc}</p>
+                ))}
+              </div>
+            </div>
+            <div className="grid grid-cols-2 gap-4">
+              {stats.map((stat) => (
+                <div
+                  key={stat.label}
+                  className="bg-bg border border-border border-t-2 border-t-primary rounded-md p-6"
+                >
+                  <div className="text-2xl md:text-3xl font-bold text-primary">
+                    {stat.value}
+                  </div>
+                  <div className="text-xs text-text-light mt-1.5">{stat.label}</div>
                 </div>
-              );
-            })}
+              ))}
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Timeline & Teams */}
+      <section className="py-16 bg-bg">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 grid grid-cols-1 lg:grid-cols-2 gap-14">
+          <div>
+            <h2 className="text-2xl font-bold text-text tracking-tight mb-8">
+              {t("about.journey")}
+            </h2>
+            <div className="space-y-0">
+              {timeline.map((item) => (
+                <div
+                  key={item.year}
+                  className="flex gap-6 py-4 border-b border-border items-baseline"
+                >
+                  <div className="font-mono font-bold text-primary text-sm w-12 shrink-0">
+                    {item.year}
+                  </div>
+                  <div className="text-sm text-slate-700">{item.event}</div>
+                </div>
+              ))}
+            </div>
+          </div>
+
+          <div>
+            <h2 className="text-2xl font-bold text-text tracking-tight mb-3">
+              {t("about.team")}
+            </h2>
+            <p className="text-sm text-text-light mb-8 leading-relaxed">
+              {t("about.teamDesc")}
+            </p>
+            <div className="space-y-5">
+              {teams.map((team) => (
+                <div
+                  key={team.title}
+                  className="bg-bg-white border border-border rounded-md p-5 flex gap-4 items-start"
+                >
+                  <div className="font-mono text-xs font-bold text-accent pt-0.5">
+                    {team.num}
+                  </div>
+                  <div>
+                    <h3 className="font-bold text-text text-sm mb-1">{team.title}</h3>
+                    <p className="text-xs text-text-light leading-relaxed">{team.desc}</p>
+                  </div>
+                </div>
+              ))}
+            </div>
           </div>
         </div>
       </section>
